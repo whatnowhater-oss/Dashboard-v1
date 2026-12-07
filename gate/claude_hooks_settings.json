@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:/forge/gate/forge_gate_hook.py"],
+            "timeout": 150,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
