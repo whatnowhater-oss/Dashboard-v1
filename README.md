@@ -67,4 +67,4 @@ The backend expects to serve `ai_command_hub.html` at `/`, but that file was nev
 
 ## Claude Code hook: don't use the kit config as-is
 
-`config/claude_hooks_settings.json` is the kit's original `http` hook. It fails open: if the backend is down or the request errors, Claude Code lets the tool call through. A fail-closed replacement is being built in `gate/claude_hooks_settings.json`; use that once it lands instead of merging the `config/` file into `~/.claude/settings.json`.
+`config/claude_hooks_settings.json` is the kit's original `http` hook. It fails open: if the backend is down or the request errors, Claude Code lets the tool call through. Use the fail-closed replacement in `gate/claude_hooks_settings.json` instead (added in [PR #3](https://github.com/whatnowhater-oss/Dashboard-v1/pull/3)); don't merge the `config/` file into `~/.claude/settings.json`.
