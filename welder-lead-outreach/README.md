@@ -54,3 +54,13 @@ Put one or two fictional rows in `Leads` with `status = new` and press `Run Now`
 ## Keep lead data out of the repo
 
 This folder holds the workflow and empty templates only. Real leads live in your sheet.
+
+## Contact finder (second workflow)
+
+`contact-finder.workflow.json` answers "who exactly do we email". Import it next to the outreach workflow, point both Google Sheets nodes at your sheet, and add a Header Auth credential for Apify (`Authorization: Bearer <your Apify token>`).
+
+It reads the Leads tab, keeps High and Medium leads that have no named person yet, and runs the Apify actor `pequod-labs/company-decision-maker-finder` once per batch of 20 domains. The actor returns the owner or president, a verified email where one exists, a LinkedIn link, and its own send advice. Results land in a new `Contacts` tab (headers in `contacts-tab-template.csv`) for you to review. It never writes over Leads and never sends anything.
+
+Cost: about $0.06 a domain plus $0.14 for each verified email, with nothing charged for domains where it finds nothing. The HTTP node sets `maxTotalChargeUsd=5` as a hard cap, and the picker stops at 80 domains per run.
+
+Read the `email_kind` column before emailing anyone. An address a business published on its own site, or a role inbox like info@, is the safe default under CASL. A personal address from a database was not published by the business, so use it only if you are comfortable it counts as a business address for that person's role. Not legal advice.
