@@ -1,0 +1,254 @@
+{
+  "name": "Welder contact finder (named people and verified emails, nothing sends)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Contact finder\nReads the Leads tab, picks High and Medium leads with no named person yet, and asks an Apify actor (pequod-labs/company-decision-maker-finder) for the owner or president at each domain, plus an SMTP-verified email where one exists.\n\nPaid per result (about $0.06 a domain, $0.14 per verified email). Domains with nothing found cost nothing. The Apify call carries a hard spend cap.\n\nResults go to a separate Contacts tab for review. Nothing is written over the Leads tab and nothing is sent.\n\nCASL: an email from a database is not the same as one the business published. The email_kind column says which. Only email addresses a business published, or role inboxes, are safe defaults.",
+        "height": 330,
+        "width": 420
+      },
+      "name": "Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -60
+      ],
+      "id": "302a1a97-821f-53dd-bf60-ba624e7704bb"
+    },
+    {
+      "parameters": {},
+      "name": "Run Now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        360
+      ],
+      "id": "d8828df5-9a79-507f-9862-e4c2eceeaff2"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "options": {}
+      },
+      "name": "Read Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        360
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_IN_N8N_UI_GSHEETS_ID",
+          "name": "Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "id": "90ddac56-3a19-53ee-8102-e2285dd77a6f"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pick Domains: High and Medium leads without a named contact yet, one row per website domain, in batches.\nconst BATCH = 20;            // domains per Apify call (the sync endpoint times out near 5 minutes)\nconst MAX_DOMAINS = 80;      // hard cap per run so a mistake cannot run up the bill\nconst SKIP = /(^|\\.)(indeed|jobrapido|glassdoor|linkedin|facebook|instagram|careerbeacon|jobbank|workopolis|ziprecruiter|kijiji|google|bing|yellowpages|canada411|bidsandtenders|merx|biddingo|ontariotenders|ontario\\.ca|gc\\.ca)\\b/i;\nconst seen = new Map();\nfor (const item of $input.all()) {\n  const r = item.json;\n  const rating = String(r['Recurring potential'] || '').trim();\n  if (!['High', 'Medium'].includes(rating)) continue;\n  if (String(r['Do not contact'] || '').trim()) continue;\n  if (String(r['Who to email (name, title)'] || '').trim()) continue;   // already has a person\n  const id = String(r['Lead ID'] || '').trim();\n  let host = '';\n  try {\n    const u = new URL(String(r['Website'] || '').trim());\n    if (!/^https?:$/.test(u.protocol)) continue;\n    host = u.hostname.toLowerCase().replace(/^www\\./, '');\n  } catch (e) { continue; }\n  if (!host || !host.includes('.') || SKIP.test(host)) continue;\n  if (!seen.has(host)) seen.set(host, { domain: host, lead_ids: [], business: r['Business'] });\n  seen.get(host).lead_ids.push(id);\n}\nconst all = [...seen.values()].slice(0, MAX_DOMAINS);\nconst out = [];\nfor (let i = 0; i < all.length; i += BATCH) {\n  const chunk = all.slice(i, i + BATCH);\n  out.push({ json: { domains: chunk.map(c => c.domain), lookup: Object.fromEntries(chunk.map(c => [c.domain, { lead_ids: c.lead_ids, business: c.business }])) } });\n}\nreturn out;\n"
+      },
+      "name": "Pick Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        360
+      ],
+      "id": "b1491de9-1202-5b34-8487-f8de6565509a"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/pequod-labs~company-decision-maker-finder/run-sync-get-dataset-items?timeout=280&maxTotalChargeUsd=5",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domainList: $json.domains, need: 'email', verifyEmails: true, includeGenericInbox: true, aiDiscovery: true, maxContactsPerDomain: 2, returnAlternates: true, identityStrictness: 'flag' }) }}",
+        "options": {
+          "timeout": 300000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          }
+        }
+      },
+      "name": "Find Decision Makers (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        360
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_IN_N8N_UI_APIFY_TOKEN",
+          "name": "Apify token (Header Auth: Authorization = Bearer YOUR_TOKEN)"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "id": "0f7dddf6-0fae-50dc-99e5-a18ed62b1554"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Map Contacts: turn Apify rows into one sheet row per person, tied back to Lead ID.\nconst lookup = {};\nfor (const it of $('Pick Domains').all()) Object.assign(lookup, it.json.lookup);\nconst rows = [];\nfor (const it of $input.all()) {\n  const d = it.json;\n  if (!d || !d.domain) continue;\n  const meta = lookup[String(d.domain).toLowerCase()] || { lead_ids: [''], business: '' };\n  const people = [];\n  if (d.decision_maker && d.decision_maker.full_name) people.push(d.decision_maker);\n  for (const a of (Array.isArray(d.alternates) ? d.alternates : [])) if (a && a.full_name) people.push(a);\n  for (const lead_id of meta.lead_ids) {\n    if (!people.length) {\n      if (d.generic_email) rows.push({ lead_id, business: meta.business, domain: d.domain, person: '', title: '', email: d.generic_email, email_kind: 'role inbox', email_verified: d.generic_email_sendable ? 'yes' : 'no', linkedin_url: '', confidence: '', apify_advice: (d.send_decision || {}).action || '', review_status: 'needs review' });\n      continue;\n    }\n    for (const p of people) {\n      rows.push({\n        lead_id, business: meta.business, domain: d.domain,\n        person: p.full_name, title: p.role || '',\n        email: p.email || '', email_kind: p.email ? 'person (from database, not published on their site)' : '',\n        email_verified: p.email_sendable ? 'yes' : 'no',\n        linkedin_url: p.linkedin_url || '', confidence: p.confidence || '',\n        apify_advice: (d.send_decision || {}).action || '', review_status: 'needs review',\n      });\n    }\n  }\n}\nreturn rows.map(json => ({ json }));\n"
+      },
+      "name": "Map Contacts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        360
+      ],
+      "id": "345347e0-6653-53ce-b14c-2ec01b99244e"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Contacts"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "business": "={{ $json.business }}",
+            "domain": "={{ $json.domain }}",
+            "person": "={{ $json.person }}",
+            "title": "={{ $json.title }}",
+            "email": "={{ $json.email }}",
+            "email_kind": "={{ $json.email_kind }}",
+            "email_verified": "={{ $json.email_verified }}",
+            "linkedin_url": "={{ $json.linkedin_url }}",
+            "confidence": "={{ $json.confidence }}",
+            "apify_advice": "={{ $json.apify_advice }}",
+            "review_status": "={{ $json.review_status }}"
+          },
+          "matchingColumns": [
+            "lead_id",
+            "person"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "name": "Save To Contacts Tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        360
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_IN_N8N_UI_GSHEETS_ID",
+          "name": "Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "id": "575677f1-19a3-5f39-a548-8c9cac1a288f"
+    }
+  ],
+  "connections": {
+    "Run Now": {
+      "main": [
+        [
+          {
+            "node": "Read Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Pick Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Domains": {
+      "main": [
+        [
+          {
+            "node": "Find Decision Makers (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Decision Makers (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Map Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Contacts": {
+      "main": [
+        [
+          {
+            "node": "Save To Contacts Tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "description": "Leads tab -> Apify decision-maker finder by domain -> Contacts tab for human review. No emails are sent.",
+    "tags": [
+      "outreach",
+      "n8n",
+      "apify",
+      "contacts"
+    ]
+  }
+}
