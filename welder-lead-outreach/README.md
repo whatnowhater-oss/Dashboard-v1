@@ -12,7 +12,7 @@ The model never writes claims about you. Tickets, insurance, phone and address c
 
 Import `welder-lead-outreach.workflow.json` into n8n. Create a Google Sheet with two tabs named exactly `Leads` and `Review Queue`, and paste the header row from `leads-template.csv` and `review-queue-template.csv` into row 1 of each. Set the sheet ID in the four Sheets nodes, attach your Google Sheets credential, and attach an Ollama credential to `Ollama Chat Model` (it expects `qwen3.5:9b`, swap the model name if you run something else).
 
-Then open `Client Config & Templates` and replace every `REPLACE_` value: your name, phone, home base, tickets line, insurance line, and mailing address. The draft is flagged `CONFIG NOT FILLED IN` until you do.
+Then open `Client Config & Templates` and replace every `REPLACE_` value: your name, phone, home base, mobile line, tickets line, insurance line, and mailing address. The mobile line is one plain sentence about how you work as a mobile welder, for example that you bring your own rig and come to their shop or site. Write only what is true, since the workflow never invents claims about you. The draft is flagged `CONFIG NOT FILLED IN` until you do.
 
 ## Lead sheet columns
 

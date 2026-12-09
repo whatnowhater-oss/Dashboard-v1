@@ -307,6 +307,12 @@
               "type": "string"
             },
             {
+              "id": "a-mobile_line",
+              "name": "mobile_line",
+              "value": "REPLACE_mobile_line",
+              "type": "string"
+            },
+            {
               "id": "a-tickets_line",
               "name": "tickets_line",
               "value": "REPLACE_tickets_line",
@@ -333,13 +339,13 @@
             {
               "id": "a-email_overflow",
               "name": "email_overflow",
-              "value": "Hi,\n\n[HOOK]\n\nI'm [WELDER], a solo welder in [HOME]. [TICKETS] [INSURANCE] I take overflow and rush work as a subcontractor, so you can cover a busy stretch without adding headcount.\n\nSend me a drawing and I'll quote it. [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
+              "value": "Hi,\n\n[HOOK]\n\nI'm [WELDER], a solo mobile welder in [HOME]. [MOBILE] [TICKETS] [INSURANCE] I take overflow and rush work as a subcontractor, so you can cover a busy stretch without adding headcount.\n\nSend me a drawing and I'll quote it. [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
               "type": "string"
             },
             {
               "id": "a-call_overflow",
               "name": "call_overflow",
-              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified welder in [HOME]. I run my own insured welding business. Do you ever send overflow welding out? I can take it as a subcontractor. Who's the right person to talk to?",
+              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified mobile welder in [HOME]. I run my own insured welding business. Do you ever send overflow welding out? I can take it as a subcontractor. Who's the right person to talk to?",
               "type": "string"
             },
             {
@@ -351,13 +357,13 @@
             {
               "id": "a-email_structural",
               "name": "email_structural",
-              "value": "Hi,\n\n[HOOK]\n\nI'm [WELDER], a solo welder in [HOME]. [TICKETS] [INSURANCE] When the steel schedule gets ahead of your crew, I can weld to your procedures on a subcontract basis.\n\nIf that would help, send me the next job and I'll quote it. [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
+              "value": "Hi,\n\n[HOOK]\n\nI'm [WELDER], a solo mobile welder in [HOME]. [MOBILE] [TICKETS] [INSURANCE] When the steel schedule gets ahead of your crew, I can weld to your procedures on a subcontract basis.\n\nIf that would help, send me the next job and I'll quote it. [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
               "type": "string"
             },
             {
               "id": "a-call_structural",
               "name": "call_structural",
-              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified welder in [HOME]. I run my own insured welding business. Do you bring in outside welders when the steel schedule gets tight? Who's the right person to talk to?",
+              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified mobile welder in [HOME]. I run my own insured welding business. Do you bring in outside welders when the steel schedule gets tight? Who's the right person to talk to?",
               "type": "string"
             },
             {
@@ -369,13 +375,13 @@
             {
               "id": "a-email_shutdown",
               "name": "email_shutdown",
-              "value": "Hi,\n\n[HOOK]\n\nI'm [WELDER], a solo welder in [HOME]. [TICKETS] [INSURANCE] I can add a welder to a shutdown or maintenance window without a hiring commitment, and I'll send tickets and insurance up front.\n\nWho should I talk to about subcontract welding? [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
+              "value": "Hi,\n\n[HOOK]\n\nI'm [WELDER], a solo mobile welder in [HOME]. [MOBILE] [TICKETS] [INSURANCE] I can add a welder to a shutdown or maintenance window without a hiring commitment, and I'll send tickets and insurance up front.\n\nWho should I talk to about subcontract welding? [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
               "type": "string"
             },
             {
               "id": "a-call_shutdown",
               "name": "call_shutdown",
-              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified welder in [HOME]. I run my own insured welding business. Do you use subcontract welders for shutdowns or maintenance windows? Who's the right person to talk to?",
+              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified mobile welder in [HOME]. I run my own insured welding business. Do you use subcontract welders for shutdowns or maintenance windows? Who's the right person to talk to?",
               "type": "string"
             },
             {
@@ -387,13 +393,13 @@
             {
               "id": "a-email_field",
               "name": "email_field",
-              "value": "Hi,\n\n[HOOK]\n\nI'm [WELDER], a solo welder in [HOME]. [TICKETS] [INSURANCE] When repairs or fabrication back up, I can take the welding as a subcontractor and invoice you like any other vendor.\n\nSend me what's waiting and I'll tell you what I can do. [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
+              "value": "Hi,\n\n[HOOK]\n\nI'm [WELDER], a solo mobile welder in [HOME]. [MOBILE] [TICKETS] [INSURANCE] When repairs or fabrication back up, I can take the welding as a subcontractor and invoice you like any other vendor.\n\nSend me what's waiting and I'll tell you what I can do. [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
               "type": "string"
             },
             {
               "id": "a-call_field",
               "name": "call_field",
-              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified welder in [HOME]. I run my own insured welding business. Do you send welding repair or fab work out when you're backed up? Who's the right person to talk to?",
+              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified mobile welder in [HOME]. I run my own insured welding business. Do you send welding repair or fab work out when you're backed up? Who's the right person to talk to?",
               "type": "string"
             },
             {
@@ -405,13 +411,13 @@
             {
               "id": "a-email_hiring",
               "name": "email_hiring",
-              "value": "Hi,\n\n[HOOK]\n\nI saw the [POSTING] posting. While you're hiring, I can cover the welding as a subcontractor, with no long-term commitment. [TICKETS] [INSURANCE]\n\nWho should I talk to? [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
+              "value": "Hi,\n\n[HOOK]\n\nI saw the [POSTING] posting. While you're hiring, I can cover the welding as a subcontractor, with no long-term commitment. [MOBILE] [TICKETS] [INSURANCE]\n\nWho should I talk to? [PHONE]\n\n[WELDER]\n[SENDER_ADDRESS]\n\nNot a fit? Reply \"no thanks\" and I won't contact you again.",
               "type": "string"
             },
             {
               "id": "a-call_hiring",
               "name": "call_hiring",
-              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified welder in [HOME]. I run my own insured welding business. I saw your welding posting. While you hire, can I cover the work as a subcontractor? Who's the right person to talk to?",
+              "value": "Hi, is this [BUSINESS]? I'm [WELDER], a CWB certified mobile welder in [HOME]. I run my own insured welding business. I saw your welding posting. While you hire, can I cover the work as a subcontractor? Who's the right person to talk to?",
               "type": "string"
             }
           ]
@@ -511,7 +517,7 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "// BUILD DRAFT (runs once per lead)\n// The model only supplies one hook sentence. This node validates it, then fills\n// a fixed template. The model never writes claims about the welder.\nconst cfg = $('Client Config & Templates').item.json;\nconst s = (v) => String(v === undefined || v === null ? '' : v).trim();\nconst notes = [];\n\n// ---- 1. Validate the hook ----\nconst blob = [cfg.site_title, cfg.site_desc, cfg.site_headings, cfg.site_text].join(' ').toLowerCase();\nlet hook = '';\nlet hookStatus = 'skipped';\nconst raw = $json.text;\n\nif (!cfg.site_usable) {\n  hookStatus = cfg.injection_flag ? 'skipped: site text tripped the injection check'\n    : cfg.site_fetched ? 'skipped: not enough site text' : 'skipped: site not fetched';\n} else if ($json.error || typeof raw !== 'string' || !raw.trim()) {\n  hookStatus = 'skipped: model returned nothing';\n} else {\n  let h = raw.replace(/<think>[\\s\\S]*?<\\/think>/gi, '').trim().split('\\n').map((x) => x.trim()).filter(Boolean)[0] || '';\n  h = h.replace(/^(hook|opener|sentence)\\s*:\\s*/i, '').replace(/^[\"'\u201c\u201d\u2018\u2019`*\\s]+|[\"'\u201c\u201d\u2018\u2019`*\\s]+$/g, '');\n  h = h.replace(/\\s*[\u2014\u2013]\\s*/g, ', ');\n  const words = h.split(/\\s+/).filter(Boolean);\n  const STOP = new Set(['their', 'which', 'about', 'where', 'those', 'these', 'other', 'would', 'could', 'shop', 'work', 'works', 'looks', 'looked', 'noticed', 'caught', 'there', 'being', 'while', 'really', 'great', 'quality', 'service', 'services', 'products', 'customers', 'company', 'business', 'team']);\n  const grounded = new Set((h.toLowerCase().match(/[a-z]{5,}/g) || []).filter((w) => !STOP.has(w) && blob.includes(w)));\n  const numbers = h.match(/\\d[\\d.,]*/g) || [];\n  let why = '';\n  if (/^none\\b/i.test(h) || !h) why = 'model found nothing specific';\n  else if (h.length > 220 || words.length > 30) why = 'too long';\n  else if (/https?:|www\\.|@|\\.com\\b|\\.ca\\b/i.test(h)) why = 'contains a link or address';\n  else if (/\\b(i|i'm|i've|i'd|my|me)\\b/i.test(h)) why = 'first person';\n  else if (/\\b(guarantee|best|cheapest|lowest|free|discount|licen[cs]ed)\\b/i.test(h)) why = 'makes a claim';\n  else if (numbers.some((n) => !blob.includes(n.replace(/[.,]+$/, '').toLowerCase()))) why = 'number not found on their site';\n  else if (grounded.size < 2) why = 'not tied to their site';\n  if (why) hookStatus = 'rejected: ' + why;\n  else { hook = /[.!?]$/.test(h) ? h : h + '.'; hookStatus = 'ok'; }\n}\n\n// ---- 2. Pick the template for this segment ----\nconst seg = cfg.segment;\nconst subjTpl = cfg['subject_' + seg];\nconst bodyTpl = cfg['email_' + seg];\nconst callTpl = cfg['call_' + seg];\n\nconst vals = {\n  '[HOOK]': hook,\n  '[BUSINESS]': cfg.business,\n  '[WELDER]': cfg.welder_name,\n  '[PHONE]': cfg.welder_phone,\n  '[HOME]': cfg.home_base,\n  '[TICKETS]': cfg.tickets_line,\n  '[INSURANCE]': cfg.insurance_line,\n  '[SENDER_ADDRESS]': cfg.sender_address,\n  '[POSTING]': cfg.posting || 'welder',\n};\nconst fill = (t) => Object.entries(vals).reduce((acc, [k, v]) => acc.split(k).join(s(v)), s(t));\n\nlet body = fill(bodyTpl);\nbody = body.replace(/\\n{3,}/g, '\\n\\n').trim();\nconst call = fill(callTpl).replace(/\\s+/g, ' ').trim();\nconst subject = fill(subjTpl).trim();\n\n// ---- 3. Channel + review flags ----\nconst emailOk = cfg.email_allowed === true && cfg.email !== '';\nconst channel = emailOk ? 'call + email' : 'call only';\nif (!emailOk) notes.push('Phone only: ' + (cfg.email_reason || 'no email'));\nif (!cfg.phone) notes.push('No phone on file');\nif (hookStatus !== 'ok') notes.push('No hook (' + hookStatus + '). Write one by hand or send without.');\nif (cfg.segment_defaulted) notes.push('Segment was a guess (' + seg + '). Check it.');\nif (!cfg.site_url) notes.push('No usable website');\nconst cfgBlob = [cfg.welder_name, cfg.welder_phone, cfg.home_base, cfg.tickets_line, cfg.insurance_line, cfg.sender_address].join(' ');\nif (/REPLACE_/.test(cfgBlob)) notes.push('CONFIG NOT FILLED IN. Do not send.');\nif (/\\[[A-Z_]{3,}\\]/.test(body + ' ' + call + ' ' + subject)) notes.push('Unfilled [PLACEHOLDER] in draft');\nif (body.split(/\\s+/).length > 130) notes.push('Email is over 130 words');\n\nreturn {\n  json: {\n    lead_id: cfg.lead_id,\n    created_at: new Date().toISOString(),\n    business: cfg.business,\n    city: cfg.city,\n    segment: seg,\n    tier: cfg.tier,\n    channel,\n    phone: cfg.phone,\n    email: emailOk ? cfg.email : '',\n    website: cfg.website,\n    source_url: cfg.source_url,\n    subject: emailOk ? subject : '',\n    email_draft: emailOk ? body : '',\n    call_opener: call,\n    hook,\n    hook_status: hookStatus,\n    review_notes: notes.join(' | '),\n    review_status: 'pending',\n    reviewed_by: '',\n    gmail_draft_id: '',\n  },\n};\n"
+        "jsCode": "// BUILD DRAFT (runs once per lead)\n// The model only supplies one hook sentence. This node validates it, then fills\n// a fixed template. The model never writes claims about the welder.\nconst cfg = $('Client Config & Templates').item.json;\nconst s = (v) => String(v === undefined || v === null ? '' : v).trim();\nconst notes = [];\n\n// ---- 1. Validate the hook ----\nconst blob = [cfg.site_title, cfg.site_desc, cfg.site_headings, cfg.site_text].join(' ').toLowerCase();\nlet hook = '';\nlet hookStatus = 'skipped';\nconst raw = $json.text;\n\nif (!cfg.site_usable) {\n  hookStatus = cfg.injection_flag ? 'skipped: site text tripped the injection check'\n    : cfg.site_fetched ? 'skipped: not enough site text' : 'skipped: site not fetched';\n} else if ($json.error || typeof raw !== 'string' || !raw.trim()) {\n  hookStatus = 'skipped: model returned nothing';\n} else {\n  let h = raw.replace(/<think>[\\s\\S]*?<\\/think>/gi, '').trim().split('\\n').map((x) => x.trim()).filter(Boolean)[0] || '';\n  h = h.replace(/^(hook|opener|sentence)\\s*:\\s*/i, '').replace(/^[\"'\u201c\u201d\u2018\u2019`*\\s]+|[\"'\u201c\u201d\u2018\u2019`*\\s]+$/g, '');\n  h = h.replace(/\\s*[\u2014\u2013]\\s*/g, ', ');\n  const words = h.split(/\\s+/).filter(Boolean);\n  const STOP = new Set(['their', 'which', 'about', 'where', 'those', 'these', 'other', 'would', 'could', 'shop', 'work', 'works', 'looks', 'looked', 'noticed', 'caught', 'there', 'being', 'while', 'really', 'great', 'quality', 'service', 'services', 'products', 'customers', 'company', 'business', 'team']);\n  const grounded = new Set((h.toLowerCase().match(/[a-z]{5,}/g) || []).filter((w) => !STOP.has(w) && blob.includes(w)));\n  const numbers = h.match(/\\d[\\d.,]*/g) || [];\n  let why = '';\n  if (/^none\\b/i.test(h) || !h) why = 'model found nothing specific';\n  else if (h.length > 220 || words.length > 30) why = 'too long';\n  else if (/https?:|www\\.|@|\\.com\\b|\\.ca\\b/i.test(h)) why = 'contains a link or address';\n  else if (/\\b(i|i'm|i've|i'd|my|me)\\b/i.test(h)) why = 'first person';\n  else if (/\\b(guarantee|best|cheapest|lowest|free|discount|licen[cs]ed)\\b/i.test(h)) why = 'makes a claim';\n  else if (numbers.some((n) => !blob.includes(n.replace(/[.,]+$/, '').toLowerCase()))) why = 'number not found on their site';\n  else if (grounded.size < 2) why = 'not tied to their site';\n  if (why) hookStatus = 'rejected: ' + why;\n  else { hook = /[.!?]$/.test(h) ? h : h + '.'; hookStatus = 'ok'; }\n}\n\n// ---- 2. Pick the template for this segment ----\nconst seg = cfg.segment;\nconst subjTpl = cfg['subject_' + seg];\nconst bodyTpl = cfg['email_' + seg];\nconst callTpl = cfg['call_' + seg];\n\nconst vals = {\n  '[HOOK]': hook,\n  '[BUSINESS]': cfg.business,\n  '[WELDER]': cfg.welder_name,\n  '[PHONE]': cfg.welder_phone,\n  '[HOME]': cfg.home_base,\n  '[TICKETS]': cfg.tickets_line,\n  '[MOBILE]': cfg.mobile_line,\n  '[INSURANCE]': cfg.insurance_line,\n  '[SENDER_ADDRESS]': cfg.sender_address,\n  '[POSTING]': cfg.posting || 'welder',\n};\nconst fill = (t) => Object.entries(vals).reduce((acc, [k, v]) => acc.split(k).join(s(v)), s(t));\n\nlet body = fill(bodyTpl);\nbody = body.replace(/\\n{3,}/g, '\\n\\n').trim();\nconst call = fill(callTpl).replace(/\\s+/g, ' ').trim();\nconst subject = fill(subjTpl).trim();\n\n// ---- 3. Channel + review flags ----\nconst emailOk = cfg.email_allowed === true && cfg.email !== '';\nconst channel = emailOk ? 'call + email' : 'call only';\nif (!emailOk) notes.push('Phone only: ' + (cfg.email_reason || 'no email'));\nif (!cfg.phone) notes.push('No phone on file');\nif (hookStatus !== 'ok') notes.push('No hook (' + hookStatus + '). Write one by hand or send without.');\nif (cfg.segment_defaulted) notes.push('Segment was a guess (' + seg + '). Check it.');\nif (!cfg.site_url) notes.push('No usable website');\nconst cfgBlob = [cfg.welder_name, cfg.welder_phone, cfg.home_base, cfg.mobile_line, cfg.tickets_line, cfg.insurance_line, cfg.sender_address].join(' ');\nif (/REPLACE_/.test(cfgBlob)) notes.push('CONFIG NOT FILLED IN. Do not send.');\nif (/\\[[A-Z_]{3,}\\]/.test(body + ' ' + call + ' ' + subject)) notes.push('Unfilled [PLACEHOLDER] in draft');\nif (body.split(/\\s+/).length > 130) notes.push('Email is over 130 words');\n\nreturn {\n  json: {\n    lead_id: cfg.lead_id,\n    created_at: new Date().toISOString(),\n    business: cfg.business,\n    city: cfg.city,\n    segment: seg,\n    tier: cfg.tier,\n    channel,\n    phone: cfg.phone,\n    email: emailOk ? cfg.email : '',\n    website: cfg.website,\n    source_url: cfg.source_url,\n    subject: emailOk ? subject : '',\n    email_draft: emailOk ? body : '',\n    call_opener: call,\n    hook,\n    hook_status: hookStatus,\n    review_notes: notes.join(' | '),\n    review_status: 'pending',\n    reviewed_by: '',\n    gmail_draft_id: '',\n  },\n};\n"
       },
       "id": "b8753f0d-7f6b-5479-8d53-24fcc87d10a0",
       "name": "Build Draft",
